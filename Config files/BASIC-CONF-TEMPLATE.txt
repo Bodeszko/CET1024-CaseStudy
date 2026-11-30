@@ -1,0 +1,43 @@
+service password-encryption
+!
+hostname HQ-RTR
+!
+!
+!
+enable secret 5 cisco
+!
+
+!
+username admin secret 5 cisco
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip domain-name cs.com
+!
+!
+!
+!
+!
+banner motd ^C Authorized access only. Disconnect immediately if unauthorized. ^C
+!
+!
+!
+!
+line con 0
+ login local
+!
+line vty 0
+ login local
+line vty 1 4
+ login
+!
+!
+!
+end
