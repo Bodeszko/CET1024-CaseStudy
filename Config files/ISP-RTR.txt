@@ -67,6 +67,7 @@ interface Serial0/1/0
 !
 interface Serial0/1/1
  ip address 8.8.8.7 255.255.255.0
+ clock rate 2000000
 !
 ip classless
 !
