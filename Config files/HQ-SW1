@@ -1,74 +1,137 @@
 !
-version 12.1
+version 17.6.3
 no service timestamps log datetime msec
-no service timestamps debug datetime msec
+service timestamps debug datetime msec
 service password-encryption
 !
-hostname HQ-SW1
-!
-enable secret 5 cisco
+hostname HQ-RTR
 !
 !
 !
-ptp clock transparent domain 0 profile default
+#enable secret 5 cisco
+!
+!
+ip dhcp excluded-address 192.168.0.1
+ip dhcp excluded-address 192.168.0.65
+ip dhcp excluded-address 192.168.0.129
+ip dhcp excluded-address 192.168.0.189
+ip dhcp excluded-address 192.168.0.188
+!
+ip dhcp pool FACULTY-POOL
+ network 192.168.0.64 255.255.255.192
+ default-router 192.168.0.65
+ domain-name cs.com
+ip dhcp pool STAFF-POOL
+ network 192.168.0.0 255.255.255.192
+ default-router 192.168.0.1
+ domain-name cs.com
+ip dhcp pool IT-POOL
+ network 192.168.0.128 255.255.255.192
+ default-router 192.168.0.129
+ domain-name cs.com
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
 ip domain-name cs.com
-!
-username admin secret 5 cisco
-!
 !
 !
 spanning-tree mode pvst
-spanning-tree extend system-id
 !
-interface FastEthernet0/1
- switchport trunk allowed vlan 30
- switchport mode trunk
 !
-interface FastEthernet1/1
- switchport access vlan 10
- switchport mode access
 !
-interface FastEthernet2/1
- switchport access vlan 20
- switchport mode access
 !
-interface FastEthernet3/1
- switchport access vlan 30
- switchport mode access
 !
-interface FastEthernet4/1
- shutdown
 !
-interface FastEthernet5/1
- shutdown
-!
-interface Vlan1
+interface GigabitEthernet0/0/0
  no ip address
- shutdown
+ ip nat inside
+ duplex auto
+ speed auto
 !
-interface Vlan10
+interface GigabitEthernet0/0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.0.1 255.255.255.192
+!
+interface GigabitEthernet0/0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.0.65 255.255.255.192
+!
+interface GigabitEthernet0/0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.0.129 255.255.255.192
+!
+interface GigabitEthernet0/0/1
  no ip address
- shutdown
+ duplex auto
+ speed auto
 !
-interface Vlan20
+interface GigabitEthernet0/0/2
  no ip address
- shutdown
+ duplex auto
+ speed auto
 !
-interface Vlan30
- ip address 192.168.0.189 255.255.255.192
+interface GigabitEthernet0/0/3
+ no ip address
+ duplex auto
+ speed auto
+!
+interface Serial0/1/0
+ ip address 209.165.10.1 255.255.255.252
+ ip nat outside
+!
+interface Serial0/1/1
+ ip address 192.168.99.1 255.255.255.252
+ ip ospf 1 area 0
+ ip nat inside
+ clock rate 2000000
+!
+router ospf 1
+ log-adjacency-changes
+ passive-interface GigabitEthernet0/0/0
+ passive-interface Serial0/1/0
+ passive-interface GigabitEthernet0/0/0.10
+ passive-interface GigabitEthernet0/0/0.20
+ passive-interface GigabitEthernet0/0/0.30
+ network 192.168.0.64 0.0.0.63 area 0
+ network 192.168.0.0 0.0.0.63 area 0
+ network 192.168.0.128 0.0.0.63 area 0
+ default-information originate
+!
+ip nat inside source list 1 interface Serial0/1/0 overload
+ip classless
+ip route 0.0.0.0 0.0.0.0 209.165.10.2 
+!
+ip flow-export version 9
+!
+!
+access-list 1 permit 12.168.0.0 0.0.255.255
 !
 banner motd ^C Authorized access only. Disconnect immediately if unauthorized. ^^C
+!
 !
 !
 !
 line con 0
  login local
 !
-line vty 0 4
+line vty 0
  login local
-line vty 5 15
- login local
-!
+line vty 1 4
+ login
 !
 !
 !
