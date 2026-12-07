@@ -103,7 +103,7 @@ ip route 0.0.0.0 0.0.0.0 209.165.10.2
 ip flow-export version 9
 !
 !
-access-list 1 permit 12.168.0.0 0.0.255.255
+access-list 1 permit 192.168.0.0 0.0.255.255
 !
 banner motd ^C Authorized access only. Disconnect immediately if unauthorized. ^^C
 !
