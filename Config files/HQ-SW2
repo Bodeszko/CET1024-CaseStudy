@@ -10,7 +10,7 @@ enable secret 5 cisco
 !
 ip domain-name cs.com
 !
-username admin secret 5 cisco
+#username admin secret 5 cisco
 !
 !
 !
@@ -18,7 +18,6 @@ spanning-tree mode pvst
 spanning-tree extend system-id
 !
 interface FastEthernet0/1
- switchport trunk allowed vlan 30
  switchport mode trunk
 !
 interface FastEthernet1/1
