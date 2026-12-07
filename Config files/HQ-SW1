@@ -6,7 +6,7 @@ service password-encryption
 !
 hostname HQ-SW1
 !
-#enable secret 5 cisco
+enable secret 5 cisco
 !
 !
 !
