@@ -10,6 +10,22 @@ hostname HQ-RTR
 !
 enable secret 5 cisco
 !
+ip dhcp excluded-address 192.168.0.1
+ip dhcp excluded-address 192.168.0.65
+ip dhcp excluded-address 192.168.0.129
+ip dhcp excluded-address 192.168.0.190
+ip dhcp excluded-address 192.168.0.189
+ip dhcp excluded-address 192.168.0.188
+!
+ip dhcp pool STAFF-POOL
+ network 192.168.0.0 255.255.255.192
+ default-router 192.168.0.1
+ip dhcp pool FACULTY-POOL
+ network 192.168.0.64 255.255.255.192
+ default-router 192.168.0.65
+ip dhcp pool IT-POOL
+ network 192.168.0.128 255.255.255.192
+ default-router 192.168.0.129
 !
 !
 !
