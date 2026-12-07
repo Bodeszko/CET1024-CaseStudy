@@ -113,10 +113,14 @@ banner motd ^C Authorized access only. Disconnect immediately if unauthorized. ^
 line con 0
  login local
 !
-line vty 0
+line vty 0 4
  login local
-line vty 1 4
- login
+ transport input ssh
+ transport output ssh
+line vty 5 15
+ login local
+ transport input ssh
+ transport output ssh
 !
 !
 !
