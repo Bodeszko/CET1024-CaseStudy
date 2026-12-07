@@ -10,7 +10,7 @@ enable secret 5 cisco
 !
 ip domain-name cs.com
 !
-#username admin secret 5 cisco
+username admin secret 5 cisco
 !
 !
 !
