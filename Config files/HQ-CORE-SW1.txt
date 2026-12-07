@@ -1,11 +1,12 @@
 no service timestamps log datetime msec
 no service timestamps debug datetime msec
-no service password-encryption
+service password-encryption
 !
 hostname HQ-CORE-SW1
 !
 !
 no profinet
+enable secret 5 cisco
 !
 !
 !
@@ -16,6 +17,7 @@ ip routing
 !
 !
 !
+username admin secret 5 cisco
 !
 !
 !
@@ -25,6 +27,8 @@ ip routing
 !
 !
 !
+!
+ip domain-name cs.com
 !
 !
 spanning-tree mode pvst
@@ -102,17 +106,21 @@ ip flow-export version 9
 !
 !
 !
+banner motd ^C Authorized access only. Disconnect immediately if unauthorized. ^^C
 !
 !
 !
 !
 !
 line con 0
+ login local
 !
 line aux 0
 !
 line vty 0 4
- login
+ login local
+line vty 5 15
+ login local
 !
 !
 !
